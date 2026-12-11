@@ -1,5 +1,6 @@
 package com.becca.gymlog.service;
 
+import com.becca.gymlog.exception.RecursoNaoEncontradoException;
 import com.becca.gymlog.model.Exercicio;
 import com.becca.gymlog.repository.ExercicioRepository;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ public class ExercicioService {
 
     public Exercicio buscarPorId(Long id){
         return exercicioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Exercício não encontrado: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Exercício não encontrado: " + id));
     }
 }
 
