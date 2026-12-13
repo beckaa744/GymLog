@@ -5,8 +5,7 @@ import com.becca.gymlog.service.ExercicioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -30,7 +29,7 @@ public class ExercicioController {
     }
 
     @PostMapping
-    public ResponseEntity<Exercicio> criar(@RequestBody Exercicio exercicio) {
+    public ResponseEntity<Exercicio> criar(@Valid @RequestBody Exercicio exercicio) {
         Exercicio salvo = exercicioService.criar(exercicio);
         return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
     }

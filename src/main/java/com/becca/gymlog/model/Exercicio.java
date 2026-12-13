@@ -1,6 +1,8 @@
 package com.becca.gymlog.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "exercicio")
@@ -10,9 +12,13 @@ public class Exercicio {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome é obrigatório")
+    @Size(max = 150, message = "O nome pode ter no máximo 150 caracteres")
     @Column(nullable = false, length = 150)
     private String nome;
 
+    @NotBlank(message = "Informar qual é o grupo muscular é obrigatório")
+    @Size(max = 50, message = "O grupo informado pode ter no máximo 50 caracteres")
     @Column(name = "grupo_muscular", nullable = false, length = 50)
     private String grupoMuscular;
 
